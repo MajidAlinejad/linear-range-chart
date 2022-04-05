@@ -38,6 +38,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
     footer,
     exchengeIcons,
     boundaryIcons,
+    footerSetting,
     rtl,
   } = props;
   return (
@@ -84,6 +85,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
       {/* Footer */}
       {footer ? (
         <Footer
+          {...footerSetting}
           exchangeData={exchangeData}
           boundaryData={boundaryData}
           rtl={rtl}

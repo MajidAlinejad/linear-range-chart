@@ -39,7 +39,9 @@ interface OriginSettingType {
 /**
  *  Icons Type
  */
-
+interface FooterSettingType {
+  className?: string;
+}
 interface StartEndIcon {
   start: JSX.Element;
   end: JSX.Element;
@@ -73,6 +75,7 @@ interface ILinearRangeChartApi {
   boundarySetting?: BoundarySettingType;
   originSetting?: OriginSettingType;
   exchangeSetting?: ExchengeSettingType;
+  footerSetting?: FooterSettingType;
   /**
    *  Icons
    */

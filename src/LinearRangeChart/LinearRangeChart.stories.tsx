@@ -53,4 +53,7 @@ Primary.args = {
     exchengeStartLabel: "اولین قیمت",
     exchengeEndLabel: "آخرین قیمت ",
   },
+  footerSetting: {
+    className: "text-slate-600",
+  },
 };

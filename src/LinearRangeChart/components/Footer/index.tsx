@@ -14,6 +14,7 @@ interface Props {
   boundaryIcons?: StartEndIcon;
   exchengeIcons?: StartEndIcon;
   rtl?: boolean;
+  className?: string;
 }
 
 const Footer: React.FC<
@@ -37,31 +38,31 @@ const Footer: React.FC<
 }) => {
   return (
     <div
-      className="flex justify-between p-2 mt-5 border-solid border-t border-gray-100"
+      className={`flex justify-between p-2 mt-5 border-solid border-t border-gray-100 ${className}`}
       dir={rtl ? "rtl" : "ltr"}
     >
       <div className="flex flex-col">
-        <div className="flex items-center gap-2">
-          <span style={{ color: positiveColor }}>{boundaryIcons.start}</span>
-          <span style={{ color: positiveColor }}>{boundaryStartLabel}</span>
-          <span style={{ color: positiveColor }}>({boundaryData[0]})</span>
+        <div className="flex items-center gap-2 justify-between">
+          <span style={{ color: negativeColor }}>{boundaryIcons.start}</span>
+          <span style={{ color: negativeColor }}>{boundaryStartLabel}</span>
+          <span style={{ color: negativeColor }}>({boundaryData[0]})</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span style={{ color: negativeColor }}>{boundaryIcons.end}</span>
-          <span style={{ color: negativeColor }}>{boundaryEndLabel}</span>
-          <span style={{ color: negativeColor }}>({boundaryData[1]})</span>
+        <div className="flex items-center gap-2 justify-between">
+          <span style={{ color: positiveColor }}>{boundaryIcons.end}</span>
+          <span style={{ color: positiveColor }}>{boundaryEndLabel}</span>
+          <span style={{ color: positiveColor }}>({boundaryData[1]})</span>
         </div>
       </div>
-      <div className="flex flex-col">
-        <div className="flex items-center gap-2">
-          <span style={{ color: positiveColor }}>{exchengeIcons.start}</span>
-          <span style={{ color: positiveColor }}>{exchengeStartLabel}</span>
-          <span style={{ color: positiveColor }}>({exchangeData[0]})</span>
+      <div className="flex flex-col ">
+        <div className="flex items-center gap-2 justify-between">
+          <span>{exchengeIcons.start}</span>
+          <span>{exchengeStartLabel}</span>
+          <span>({exchangeData[0]})</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span style={{ color: negativeColor }}>{exchengeIcons.end}</span>
-          <span style={{ color: negativeColor }}>{exchengeEndLabel}</span>
-          <span style={{ color: negativeColor }}>({exchangeData[1]})</span>
+        <div className="flex items-center gap-2 justify-between">
+          <span>{exchengeIcons.end}</span>
+          <span>{exchengeEndLabel}</span>
+          <span>({exchangeData[1]})</span>
         </div>
       </div>
     </div>
