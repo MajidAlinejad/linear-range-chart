@@ -1,14 +1,38 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { OriginIcon } from "src/LinearRangeChart/Icons";
 type Props = {
   data: number;
   icon?: JSX.Element;
   color?: string;
+  thresholdData: twoParameterArray;
 };
-const Origin = ({ data, icon = <OriginIcon /> }: Props) => {
+const Origin: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
+  data,
+  thresholdData,
+  icon = <OriginIcon />,
+  className = "text-sm",
+}) => {
+  const textRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  const [position, setPosition] = useState(50);
+
+  useEffect(() => {
+    /** find position of origin position in distance  */
+    const position = Math.ceil(
+      (data * 100) / (thresholdData[1] - thresholdData[0])
+    );
+    setWidth((textRef?.current?.clientWidth as number) / 2);
+    setPosition(position > 100 ? 100 : position);
+  }, [thresholdData, data]);
+
   return (
-    <div className="flex flex-col justify-between">
-      <div>{data}</div>
+    <div
+      style={{ left: `calc(${position}% - ${width}px)` }}
+      className="flex flex-col items-center absolute"
+    >
+      <div ref={textRef} className={className}>
+        {data}
+      </div>
       <div>{icon}</div>
     </div>
   );

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { ThresholdStartIcon } from "src/LinearRangeChart/Icons";
 
 type Props = {
@@ -7,13 +7,17 @@ type Props = {
   color?: string;
 };
 
-const ThresholdStart = ({ data, icon = <ThresholdStartIcon /> }: Props) => {
-  return (
-    <div>
-      <div>{data}</div>
-      <div>{icon}</div>
-    </div>
-  );
-};
+const ThresholdStart: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> =
+  ({ data, className = "text-sm", icon = <ThresholdStartIcon /> }) => {
+    const textRef = useRef<HTMLDivElement>(null);
+    return (
+      <div className="flex flex-col items-start absolute">
+        <div ref={textRef} className={className}>
+          {data}
+        </div>
+        <div>{icon}</div>
+      </div>
+    );
+  };
 
 export default ThresholdStart;

@@ -5,7 +5,8 @@ import LinearRangeChart from "./LinearRangeChart";
 
 function App() {
   return (
-    <div>
+    <div className=" px-20 ">
+      <span className="hidden">LinearRangeChart</span>
       <LinearRangeChart {...exampleOptions} />
     </div>
   );

@@ -1,35 +1,83 @@
+type twoParameterArray = [number, number];
+/** RulerSettingType  */
+interface RulerSettingType {
+  step?: number;
+  degree?: number;
+  className?: string;
+  rulerClassName?: string;
+}
+/**  ThresholdSettingType */
+
+interface ThresholdSettingType {
+  thresholdStartClassName?: string;
+  thresholdEndClassName?: string;
+  thresholdStartLabel?: string;
+  thresholdEndLabel?: string;
+}
+/** ExchengeSettingType */
+
+interface ExchengeSettingType {
+  exchengeStartClassName?: string;
+  exchengeEndClassName?: string;
+  exchengeStartLabel?: string;
+  exchengeEndLabel?: string;
+}
+/**  BoundarySettingType */
+
+interface BoundarySettingType {
+  boundaryStartClassName?: string;
+  boundaryEndClassName?: string;
+  boundaryStartLabel?: string;
+  boundaryEndLabel?: string;
+}
+/**  OriginSettingType */
+
+interface OriginSettingType {
+  className?: string;
+}
+
+/**
+ *  Icons Type
+ */
+
+interface StartEndIcon {
+  start: JSX.Element;
+  end: JSX.Element;
+}
+
 interface ILinearRangeChartApi {
-  /** boolean */
+  /**
+   * BOOLEAN
+   */
   footer?: boolean;
+  demo?: boolean;
   rtl?: boolean;
-  /** data */
-  thresholdData: [number, number];
-  boundaryData: [number, number];
-  exchangeData: [number, number];
+  ruler?: boolean;
+  positiveColor?: string;
+  negativeColor?: string;
+
+  /**
+   * DATA
+   */
+  thresholdData: twoParameterArray;
+  boundaryData: twoParameterArray;
+  exchangeData: twoParameterArray;
   originData: number;
 
-  /** Icons for */
-  thresholdIcons?: {
-    start: JSX.Element;
-    end: JSX.Element;
-  };
-  originIcons?: JSX.Element;
-  boundaryIcons?: {
-    start: JSX.Element;
-    end: JSX.Element;
-  };
-  exchengeIcons?: {
-    start: JSX.Element;
-    end: JSX.Element;
-  };
+  /**
+   * SETTING
+   */
 
-  /** colors */
-  thresholdColor?: {
-    start: string;
-    end: string;
-  };
-  boundaryColor?: {
-    start: string;
-    end: string;
-  };
+  rulerSetting?: RulerSettingType;
+  thresholdSetting?: ThresholdSettingType;
+  boundarySetting?: BoundarySettingType;
+  originSetting?: OriginSettingType;
+  exchangeSetting?: ExchengeSettingType;
+  /**
+   *  Icons
+   */
+  thresholdIcons?: StartEndIcon;
+  originIcons?: JSX.Element;
+  boundaryIcons?: StartEndIcon;
+  exchengeIcons?: StartEndIcon;
 }
