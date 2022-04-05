@@ -1,4 +1,5 @@
 import React, { HTMLAttributes } from "react";
+import { seprate } from "src/LinearRangeChart/helper";
 import {
   BoundaryEndIcon,
   BoundaryStartIcon,
@@ -45,24 +46,28 @@ const Footer: React.FC<
         <div className="flex items-center gap-2 justify-between">
           <span style={{ color: negativeColor }}>{boundaryIcons.start}</span>
           <span style={{ color: negativeColor }}>{boundaryStartLabel}</span>
-          <span style={{ color: negativeColor }}>({boundaryData[0]})</span>
+          <span style={{ color: negativeColor }}>
+            ({seprate(boundaryData[0])})
+          </span>
         </div>
         <div className="flex items-center gap-2 justify-between">
           <span style={{ color: positiveColor }}>{boundaryIcons.end}</span>
           <span style={{ color: positiveColor }}>{boundaryEndLabel}</span>
-          <span style={{ color: positiveColor }}>({boundaryData[1]})</span>
+          <span style={{ color: positiveColor }}>
+            ({seprate(boundaryData[1])})
+          </span>
         </div>
       </div>
       <div className="flex flex-col ">
         <div className="flex items-center gap-2 justify-between">
           <span>{exchengeIcons.start}</span>
           <span>{exchengeStartLabel}</span>
-          <span>({exchangeData[0]})</span>
+          <span>({seprate(exchangeData[0])})</span>
         </div>
         <div className="flex items-center gap-2 justify-between">
           <span>{exchengeIcons.end}</span>
           <span>{exchengeEndLabel}</span>
-          <span>({exchangeData[1]})</span>
+          <span>({seprate(exchangeData[1])})</span>
         </div>
       </div>
     </div>

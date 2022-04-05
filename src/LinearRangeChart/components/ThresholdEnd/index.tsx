@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { seprate } from "src/LinearRangeChart/helper";
 import { ThresholdEndIcon } from "src/LinearRangeChart/Icons";
 
 type Props = {
@@ -26,7 +27,7 @@ const ThresholdEnd: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
       className="flex flex-col items-end absolute left-auto"
     >
       <div ref={textRef} className={className}>
-        {data}
+        {seprate(data)}
       </div>
       <div>{icon}</div>
     </div>

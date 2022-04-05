@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { seprate } from "src/LinearRangeChart/helper";
 import { OriginIcon } from "src/LinearRangeChart/Icons";
 type Props = {
   data: number;
@@ -31,7 +32,7 @@ const Origin: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
       className="flex flex-col items-center absolute"
     >
       <div ref={textRef} className={className}>
-        {data}
+        {seprate(data)}
       </div>
       <div>{icon}</div>
     </div>

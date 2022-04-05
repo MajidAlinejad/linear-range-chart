@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { seprate } from "src/LinearRangeChart/helper";
 import { ThresholdStartIcon } from "src/LinearRangeChart/Icons";
 
 type Props = {
@@ -13,7 +14,7 @@ const ThresholdStart: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> =
     return (
       <div className="flex flex-col items-start absolute">
         <div ref={textRef} className={className}>
-          {data}
+          {seprate(data)}
         </div>
         <div>{icon}</div>
       </div>

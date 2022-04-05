@@ -28,8 +28,8 @@ Primary.args = {
   rtl: true,
   thresholdData: [0, 4000],
   originData: 2000,
-  boundaryData: [10, 30],
-  exchangeData: [5, 35],
+  boundaryData: [1210, 3340],
+  exchangeData: [1312, 2365],
   positiveColor: "#24AE64",
   negativeColor: "#E04040",
   rulerSetting: {
