@@ -5,7 +5,7 @@ import React from "react";
 // Button.stories.ts|tsx
 import LinearRangeChart from ".";
 import { exampleOptions } from "../Constant/exampleProps";
-import { TriangleIcon } from "./Icons";
+import { ThresholdStartIcon, TriangleIcon } from "./Icons";
 
 export default {
   title: "LinearRangeChart",
@@ -71,6 +71,10 @@ Mobile.args = {
   exchangeData: [1312, 2365],
   positiveColor: "#24AE64",
   negativeColor: "#E04040",
+  thresholdIcons: {
+    start: <ThresholdStartIcon />,
+    end: <ThresholdStartIcon />,
+  },
   rulerSetting: {
     step: 3,
     degree: 4,
@@ -113,6 +117,7 @@ Trader.args = {
     start: <TriangleIcon className="rotate-180" />,
     end: <TriangleIcon />,
   },
+
   rulerSetting: {
     step: 3,
     degree: 6,
@@ -121,8 +126,8 @@ Trader.args = {
     threshold: true,
   },
   thresholdSetting: {
-    thresholdStartClassName: "text-sm",
-    thresholdEndClassName: "text-sm",
+    thresholdStartClassName: "hidden",
+    thresholdEndClassName: "hidden",
   },
   originSetting: {
     className: "text-sm",

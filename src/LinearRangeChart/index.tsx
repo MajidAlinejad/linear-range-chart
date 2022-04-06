@@ -38,6 +38,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
     exchangeSetting,
     footer,
     exchengeIcons,
+    thresholdIcons,
     boundaryIcons,
     footerSetting,
     rtl,
@@ -49,6 +50,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
         <ThresholdStart
           data={thresholdData[0]}
           className={thresholdSetting?.thresholdStartClassName}
+          icon={thresholdIcons?.start}
         />
         <Origin
           data={originData}
@@ -58,6 +60,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
         <ThresholdEnd
           data={thresholdData[1]}
           className={thresholdSetting?.thresholdEndClassName}
+          icon={thresholdIcons?.end}
         />
       </div>
       {/*  */}
@@ -70,7 +73,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
             thresholdData={thresholdData}
             exchengeIcons={exchengeIcons}
           />
-          <div className="flex absolute top-0 h-1 z-10 w-full">
+          <div className="flex absolute top-0 h-2 z-10 w-full">
             <div
               style={{
                 transform: `scaleX(${xs[0]})`,

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { seprate } from "src/LinearRangeChart/helper";
-import { ThresholdEndIcon } from "src/LinearRangeChart/Icons";
 
 type Props = {
   data: number;
@@ -10,7 +9,7 @@ type Props = {
 
 const ThresholdEnd: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
   data,
-  icon = <ThresholdEndIcon />,
+  icon,
   className = "text-sm",
 }) => {
   const textRef = useRef<HTMLDivElement>(null);
