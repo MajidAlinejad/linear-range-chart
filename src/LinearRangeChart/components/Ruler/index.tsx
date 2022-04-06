@@ -12,19 +12,19 @@ const Ruler: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
   degree,
   ruler,
   step,
+  threshold,
   children,
 }) => {
   const [degrees, setDegrees] = useState([]);
   const [steps, setSteps] = useState([]);
   useEffect(() => {
     if (ruler && degree && degree > 1) {
-      const distance = Math.ceil(
-        (thresholdData[1] - thresholdData[0]) / degree
-      );
+      const distance =
+        Math.ceil(((thresholdData[1] - thresholdData[0]) / degree) * 100) / 100;
       const stepArray = Array(step).fill(1);
       const degreeArray = Array(degree)
         .fill(null)
-        .map((value, index) => distance * index);
+        .map((value, index) => Math.floor(distance * index));
       degreeArray.shift();
 
       setDegrees(degreeArray as []);
@@ -63,16 +63,36 @@ const Ruler: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
             ""
           )}
           <div className="flex relative w-full h-full items-start justify-evenly text-xs text-gray-400 ">
+            {threshold ? (
+              <div className="absolute left-0 top-0 flex justify-start">
+                <div className="text-center flex font-bold absolute -top-full">
+                  |
+                </div>
+                {thresholdData[0]}
+              </div>
+            ) : (
+              <></>
+            )}
             {[0, ...degrees].map((value, index) => {
               return index ? (
                 <div key={index} className="flex w-full justify-center ">
-                  {value}
+                  {value + thresholdData[0]}
                 </div>
               ) : (
                 <div key={index} className="flex w-1/2 "></div>
               );
             })}
             <div className="flex w-1/2 "></div>
+            {threshold ? (
+              <div className="absolute right-0 top-0 flex justify-end">
+                <div className="text-center flex font-bold absolute -top-full">
+                  |
+                </div>
+                {thresholdData[1]}
+              </div>
+            ) : (
+              <></>
+            )}
           </div>
         </>
       ) : (

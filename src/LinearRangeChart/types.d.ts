@@ -5,6 +5,7 @@ interface RulerSettingType {
   degree?: number;
   className?: string;
   rulerClassName?: string;
+  threshold?: boolean;
 }
 /**  ThresholdSettingType */
 

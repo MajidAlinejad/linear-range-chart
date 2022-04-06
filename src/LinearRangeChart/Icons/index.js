@@ -5,11 +5,13 @@ import { ReactComponent as ExchengeStartIcons } from "src/LinearRangeChart/Icons
 import { ReactComponent as OriginIcon } from "src/LinearRangeChart/Icons/Origin.svg";
 import { ReactComponent as ThresholdEndIcon } from "src/LinearRangeChart/Icons/ThresholdEnd.svg";
 import { ReactComponent as ThresholdStartIcon } from "src/LinearRangeChart/Icons/ThresholdStart.svg";
+import { ReactComponent as TriangleIcon } from "src/LinearRangeChart/Icons/Triangle.svg";
 export {
   ThresholdStartIcon,
   ThresholdEndIcon,
   ExchengeStartIcons,
   OriginIcon,
+  TriangleIcon,
   BoundaryStartIcon,
   BoundaryEndIcon,
   ExchengeEndIcons,

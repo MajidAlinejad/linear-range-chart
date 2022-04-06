@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Exchange from "./components/Exchange";
 import Footer from "./components/Footer";
 import Origin from "./components/Origin";
 import Ruler from "./components/Ruler";
@@ -42,9 +43,9 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
     rtl,
   } = props;
   return (
-    <div className="w-full flex flex-col ">
+    <div style={{ minWidth: "280px" }} className="w-full flex flex-col ">
       {/* Upper numbers */}
-      <div className="relative w-full inline-flex h-9 items-end">
+      <div className="relative w-full inline-flex h-9 items-end  ">
         <ThresholdStart
           data={thresholdData[0]}
           className={thresholdSetting?.thresholdStartClassName}
@@ -63,6 +64,12 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
       {/* Ruler */}
       <div className="relative w-full inline-flex ">
         <Ruler thresholdData={thresholdData} ruler={ruler} {...rulerSetting}>
+          <Exchange
+            exchangeData={exchangeData}
+            exchangeSetting={exchangeSetting}
+            thresholdData={thresholdData}
+            exchengeIcons={exchengeIcons}
+          />
           <div className="flex absolute top-0 h-1 z-10 w-full">
             <div
               style={{
@@ -93,6 +100,8 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
           negativeColor={negativeColor}
           {...exchangeSetting}
           {...boundarySetting}
+          boundaryIcons={boundaryIcons}
+          exchengeIcons={exchengeIcons}
         />
       ) : (
         ""
