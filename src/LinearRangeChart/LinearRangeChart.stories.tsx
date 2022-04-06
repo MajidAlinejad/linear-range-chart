@@ -109,8 +109,8 @@ Mobile.args = {
     className: "text-slate-600 mt-10",
   },
   boundaryIcons: {
-    start: <BoundaryStartIcon className="-translate-y-1.5" />,
-    end: <BoundaryEndIcon className="-translate-y-1.5" />,
+    start: <BoundaryStartIcon className="-top-1.5" />,
+    end: <BoundaryEndIcon className="-top-1.5" />,
   },
 };
 
