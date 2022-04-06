@@ -5,7 +5,13 @@ import React from "react";
 // Button.stories.ts|tsx
 import LinearRangeChart from ".";
 import { exampleOptions } from "../Constant/exampleProps";
-import { OriginIcon, ThresholdStartIcon, TriangleIcon } from "./Icons";
+import {
+  BoundaryEndIcon,
+  BoundaryStartIcon,
+  OriginIcon,
+  ThresholdStartIcon,
+  TriangleIcon,
+} from "./Icons";
 
 export default {
   title: "LinearRangeChart",
@@ -102,6 +108,10 @@ Mobile.args = {
   footerSetting: {
     className: "text-slate-600 mt-10",
   },
+  boundaryIcons: {
+    start: <BoundaryStartIcon className="-translate-y-1.5" />,
+    end: <BoundaryEndIcon className="-translate-y-1.5" />,
+  },
 };
 
 export const Trader = Template.bind({});
@@ -110,10 +120,10 @@ Trader.args = {
   footer: false,
   ruler: true,
   rtl: true,
-  thresholdData: [0, 4000],
-  originData: 2000,
-  boundaryData: [666, 2770],
-  exchangeData: [1312, 2365],
+  thresholdData: [1000, 5000],
+  originData: 3000,
+  boundaryData: [1666, 3770],
+  exchangeData: [2312, 3365],
   positiveColor: "#24AE64",
   negativeColor: "#E04040",
   exchangeIcons: {

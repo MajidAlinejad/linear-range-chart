@@ -1,6 +1,5 @@
 import React, { HTMLAttributes, useEffect, useState } from "react";
 import { positionPercentage } from "src/LinearRangeChart/helper";
-import { BoundaryEndIcon, BoundaryStartIcon } from "src/LinearRangeChart/Icons";
 
 interface Props {
   boundaryData: twoParameterArray;
@@ -13,10 +12,7 @@ interface Props {
 }
 
 const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
-  boundaryIcons = {
-    start: <BoundaryStartIcon className="absolute right-1/2 translate-x-1/2" />,
-    end: <BoundaryEndIcon className="absolute right-1/2 translate-x-1/2" />,
-  },
+  boundaryIcons,
   boundaryData,
   boundarySetting,
   originData,
@@ -62,6 +58,26 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
           }}
           className={`w-full h-full opacity-90 duration-300 origin-left ${boundarySetting?.boundaryEndClassName} `}
         ></div>
+
+        {boundaryIcons ? (
+          <div className={`absolute z-20 w-full left-0   h-2 top-0 `}>
+            <div
+              style={{
+                transform: `translateX(${position[1] * 100 - 50}%)`,
+                color: positiveColor,
+              }}
+              className="origin-right duration-300 "
+            >
+              {React.cloneElement(boundaryIcons?.end, {
+                className:
+                  boundaryIcons?.end.props.className +
+                  " absolute right-1/2 translate-x-1/2 ",
+              })}
+            </div>
+          </div>
+        ) : (
+          <></>
+        )}
       </div>
 
       <div
@@ -75,26 +91,30 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
           }}
           className={`w-full h-full opacity-90 duration-300 origin-right ${boundarySetting?.boundaryStartClassName}`}
         ></div>
+
+        {boundaryIcons ? (
+          <div className={`absolute z-20 w-full right-0   h-2 top-0 `}>
+            <div
+              style={{
+                transform: `translateX(${-(position[0] * 100) + 50}%)`,
+                color: negativeColor,
+              }}
+              className="origin-right duration-300 "
+            >
+              {React.cloneElement(boundaryIcons?.end, {
+                className:
+                  boundaryIcons?.end.props.className +
+                  " absolute right-1/2 translate-x-1/2 ",
+              })}
+            </div>
+          </div>
+        ) : (
+          <></>
+        )}
       </div>
 
       {/*  */}
 
-      {/*  */}
-      {/*  */}
-
-      {/* <div
-        style={{
-          transform: `translateX(${(position[0] / 2) * 100}%)`,
-          color: negativeColor,
-        }}
-        className={`absolute -top-6 z-20 left-0 w-full`}
-      >
-        {React.cloneElement(boundaryIcons.end, {
-          className:
-            boundaryIcons.end.props.className +
-            " absolute right-1/2 translate-x-1/2",
-        })}
-      </div> */}
       {/* <div
         style={{
           transform: `translateX(${(position[1] / 2) * 100}%)`,
