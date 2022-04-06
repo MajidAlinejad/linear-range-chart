@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import Boundary from "./components/Boundary";
 import Exchange from "./components/Exchange";
 import Footer from "./components/Footer";
 import Origin from "./components/Origin";
@@ -7,21 +8,21 @@ import ThresholdEnd from "./components/ThresholdEnd";
 import ThresholdStart from "./components/ThresholdStart";
 import "./styles.css";
 const LinearRangeChart = (props: ILinearRangeChartApi) => {
-  const [xs, setXs] = useState([0, 0]);
+  // const [xs, setXs] = useState([0, 0]);
 
-  const random = () => {
-    const a = Math.floor(Math.random() * 100) / 100;
-    const b = Math.floor(Math.random() * 100) / 100;
-    setXs([a, b]);
-  };
+  // const random = () => {
+  //   const a = Math.floor(Math.random() * 100) / 100;
+  //   const b = Math.floor(Math.random() * 100) / 100;
+  //   setXs([a, b]);
+  // };
 
-  const start = () => {
-    setInterval(random, 1000);
-  };
+  // const start = () => {
+  //   setInterval(random, 1000);
+  // };
 
-  useEffect(() => {
-    start();
-  }, []);
+  // useEffect(() => {
+  //   start();
+  // }, []);
 
   const {
     thresholdData,
@@ -37,7 +38,8 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
     boundarySetting,
     exchangeSetting,
     footer,
-    exchengeIcons,
+    exchangeIcons,
+    originIcons,
     thresholdIcons,
     boundaryIcons,
     footerSetting,
@@ -56,6 +58,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
           data={originData}
           thresholdData={thresholdData}
           {...originSetting}
+          icon={originIcons}
         />
         <ThresholdEnd
           data={thresholdData[1]}
@@ -71,24 +74,17 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
             exchangeData={exchangeData}
             exchangeSetting={exchangeSetting}
             thresholdData={thresholdData}
-            exchengeIcons={exchengeIcons}
+            exchangeIcons={exchangeIcons}
           />
-          <div className="flex absolute top-0 h-2 z-10 w-full">
-            <div
-              style={{
-                transform: `scaleX(${xs[0]})`,
-                backgroundColor: negativeColor,
-              }}
-              className={`w-full h-full bg-red-400 opacity-90 duration-300 origin-right `}
-            ></div>
-            <div
-              style={{
-                transform: `scaleX(${xs[1]})`,
-                backgroundColor: positiveColor,
-              }}
-              className={`w-full h-full bg-blue-400 opacity-90 duration-300 origin-left`}
-            ></div>
-          </div>
+          <Boundary
+            boundaryData={boundaryData}
+            originData={originData}
+            boundarySetting={boundarySetting}
+            thresholdData={thresholdData}
+            boundaryIcons={boundaryIcons}
+            negativeColor={negativeColor}
+            positiveColor={positiveColor}
+          />
         </Ruler>
       </div>
       {/*  */}
@@ -104,7 +100,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
           {...exchangeSetting}
           {...boundarySetting}
           boundaryIcons={boundaryIcons}
-          exchengeIcons={exchengeIcons}
+          exchangeIcons={exchangeIcons}
         />
       ) : (
         ""

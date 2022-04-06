@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { seprate } from "src/LinearRangeChart/helper";
-import { OriginIcon } from "src/LinearRangeChart/Icons";
+import { positionPercentage, seprate } from "src/LinearRangeChart/helper";
 type Props = {
   data: number;
   icon?: JSX.Element;
@@ -10,7 +9,7 @@ type Props = {
 const Origin: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
   data,
   thresholdData,
-  icon = <OriginIcon />,
+  icon,
   className = "text-sm",
 }) => {
   const textRef = useRef<HTMLDivElement>(null);
@@ -19,14 +18,9 @@ const Origin: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
 
   useEffect(() => {
     /** find position of origin position in distance  */
-    const position =
-      Math.ceil(
-        (((data - thresholdData[0]) * 100) /
-          (thresholdData[1] - thresholdData[0])) *
-          100
-      ) / 100;
+    const position = positionPercentage(thresholdData, data);
     setWidth((textRef?.current?.clientWidth as number) / 2);
-    setPosition(position > 100 ? 100 : position);
+    setPosition(position);
   }, [thresholdData, data]);
 
   return (

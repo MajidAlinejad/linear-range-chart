@@ -15,13 +15,13 @@ interface ThresholdSettingType {
   thresholdStartLabel?: string;
   thresholdEndLabel?: string;
 }
-/** ExchengeSettingType */
+/** ExchangeSettingType */
 
-interface ExchengeSettingType {
-  exchengeStartClassName?: string;
-  exchengeEndClassName?: string;
-  exchengeStartLabel?: string;
-  exchengeEndLabel?: string;
+interface ExchangeSettingType {
+  exchangeStartClassName?: string;
+  exchangeEndClassName?: string;
+  exchangeStartLabel?: string;
+  exchangeEndLabel?: string;
 }
 /**  BoundarySettingType */
 
@@ -30,6 +30,7 @@ interface BoundarySettingType {
   boundaryEndClassName?: string;
   boundaryStartLabel?: string;
   boundaryEndLabel?: string;
+  className?: string;
 }
 /**  OriginSettingType */
 
@@ -75,7 +76,7 @@ interface ILinearRangeChartApi {
   thresholdSetting?: ThresholdSettingType;
   boundarySetting?: BoundarySettingType;
   originSetting?: OriginSettingType;
-  exchangeSetting?: ExchengeSettingType;
+  exchangeSetting?: ExchangeSettingType;
   footerSetting?: FooterSettingType;
   /**
    *  Icons
@@ -83,5 +84,5 @@ interface ILinearRangeChartApi {
   thresholdIcons?: StartEndIcon;
   originIcons?: JSX.Element;
   boundaryIcons?: StartEndIcon;
-  exchengeIcons?: StartEndIcon;
+  exchangeIcons?: StartEndIcon;
 }

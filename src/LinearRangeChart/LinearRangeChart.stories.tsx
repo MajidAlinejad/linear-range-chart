@@ -5,7 +5,7 @@ import React from "react";
 // Button.stories.ts|tsx
 import LinearRangeChart from ".";
 import { exampleOptions } from "../Constant/exampleProps";
-import { ThresholdStartIcon, TriangleIcon } from "./Icons";
+import { OriginIcon, ThresholdStartIcon, TriangleIcon } from "./Icons";
 
 export default {
   title: "LinearRangeChart",
@@ -51,8 +51,8 @@ Primary.args = {
     boundaryEndLabel: "بیشترین قیمت",
   },
   exchangeSetting: {
-    exchengeStartLabel: "اولین قیمت",
-    exchengeEndLabel: "آخرین قیمت ",
+    exchangeStartLabel: "اولین قیمت",
+    exchangeEndLabel: "آخرین قیمت ",
   },
   footerSetting: {
     className: "text-slate-600",
@@ -75,6 +75,8 @@ Mobile.args = {
     start: <ThresholdStartIcon />,
     end: <ThresholdStartIcon />,
   },
+  originIcons: <OriginIcon />,
+
   rulerSetting: {
     step: 3,
     degree: 4,
@@ -91,10 +93,11 @@ Mobile.args = {
   boundarySetting: {
     boundaryStartLabel: "کمترین قیمت",
     boundaryEndLabel: "بیشترین قیمت",
+    className: "h-1",
   },
   exchangeSetting: {
-    exchengeStartLabel: "اولین قیمت",
-    exchengeEndLabel: "آخرین قیمت ",
+    exchangeStartLabel: "اولین قیمت",
+    exchangeEndLabel: "آخرین قیمت ",
   },
   footerSetting: {
     className: "text-slate-600 mt-10",
@@ -109,15 +112,14 @@ Trader.args = {
   rtl: true,
   thresholdData: [0, 4000],
   originData: 2000,
-  boundaryData: [1210, 3340],
+  boundaryData: [666, 2770],
   exchangeData: [1312, 2365],
   positiveColor: "#24AE64",
   negativeColor: "#E04040",
-  exchengeIcons: {
-    start: <TriangleIcon className="rotate-180" />,
-    end: <TriangleIcon />,
+  exchangeIcons: {
+    start: <TriangleIcon className="rotate-180 text-gray-700" />,
+    end: <TriangleIcon className="text-gray-700" />,
   },
-
   rulerSetting: {
     step: 3,
     degree: 6,
@@ -130,15 +132,16 @@ Trader.args = {
     thresholdEndClassName: "hidden",
   },
   originSetting: {
-    className: "text-sm",
+    className: "text-sm bg-slate-200 text-slate-400 px-2 py-1 mb-2 rounded",
   },
   boundarySetting: {
     boundaryStartLabel: "کمترین قیمت",
     boundaryEndLabel: "بیشترین قیمت",
+    className: "h-2",
   },
   exchangeSetting: {
-    exchengeStartLabel: "اولین قیمت",
-    exchengeEndLabel: "آخرین قیمت ",
+    exchangeStartLabel: "اولین قیمت",
+    exchangeEndLabel: "آخرین قیمت ",
   },
   footerSetting: {
     className: "text-slate-600",

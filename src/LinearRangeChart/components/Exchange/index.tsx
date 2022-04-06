@@ -1,22 +1,21 @@
 import React, { HTMLAttributes, useEffect, useState } from "react";
+import { positionPercentage } from "src/LinearRangeChart/helper";
 import {
-  ExchengeEndIcons,
-  ExchengeStartIcons,
+  ExchangeEndIcons,
+  ExchangeStartIcons,
 } from "src/LinearRangeChart/Icons";
 
 interface Props {
   exchangeData: twoParameterArray;
   thresholdData: twoParameterArray;
-  exchangeSetting?: ExchengeSettingType;
-  exchengeIcons?: StartEndIcon;
+  exchangeSetting?: ExchangeSettingType;
+  exchangeIcons?: StartEndIcon;
 }
 
 const Exchange: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
-  exchengeIcons = {
-    start: (
-      <ExchengeStartIcons className="absolute right-1/2 translate-x-1/2" />
-    ),
-    end: <ExchengeEndIcons className="absolute right-1/2 translate-x-1/2" />,
+  exchangeIcons = {
+    start: <ExchangeStartIcons />,
+    end: <ExchangeEndIcons />,
   },
   exchangeData,
   exchangeSetting,
@@ -24,21 +23,8 @@ const Exchange: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
 }) => {
   const [position, setPosition] = useState([0, 0]);
   useEffect(() => {
-    console.log({ exchangeData, thresholdData });
-    const startPosition =
-      Math.ceil(
-        (((exchangeData[0] - thresholdData[0]) * 100) /
-          (thresholdData[1] - thresholdData[0])) *
-          100
-      ) / 100;
-
-    const EndPosition =
-      Math.ceil(
-        (((exchangeData[1] - thresholdData[0]) * 100) /
-          (thresholdData[1] - thresholdData[0])) *
-          100
-      ) / 100;
-    console.log(startPosition, EndPosition);
+    const startPosition = positionPercentage(thresholdData, exchangeData[0]);
+    const EndPosition = positionPercentage(thresholdData, exchangeData[1]);
     setPosition([startPosition, EndPosition]);
   }, [thresholdData, exchangeData]);
 
@@ -46,16 +32,28 @@ const Exchange: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
     <div className="relative w-full">
       <span
         style={{ transform: `translateX(${position[0]}%)` }}
-        className="absolute -top-6 z-20 left-0 w-full"
+        className={`absolute -top-6 z-20 left-0 w-full ${exchangeSetting?.exchangeStartClassName}`}
       >
-        <span className="relative w-0 ">{exchengeIcons.start}</span>
+        <span className="relative w-0 ">
+          {React.cloneElement(exchangeIcons.start, {
+            className:
+              exchangeIcons.start.props.className +
+              " absolute right-1/2 translate-x-1/2",
+          })}
+        </span>
       </span>
 
       <span
         style={{ transform: `translateX(${position[1]}%)` }}
-        className="absolute top-0.5 z-20 left-0 w-full"
+        className={`absolute top-0.5 z-20 left-0 w-full ${exchangeSetting?.exchangeEndClassName}`}
       >
-        <span className="relative w-0 ">{exchengeIcons.end}</span>
+        <span className="relative w-0 ">
+          {React.cloneElement(exchangeIcons.end, {
+            className:
+              exchangeIcons.end.props.className +
+              " absolute right-1/2 translate-x-1/2",
+          })}
+        </span>
       </span>
     </div>
   );

@@ -3,8 +3,8 @@ import { seprate } from "src/LinearRangeChart/helper";
 import {
   BoundaryEndIcon,
   BoundaryStartIcon,
-  ExchengeEndIcons,
-  ExchengeStartIcons,
+  ExchangeEndIcons,
+  ExchangeStartIcons,
 } from "src/LinearRangeChart/Icons";
 
 interface Props {
@@ -13,25 +13,25 @@ interface Props {
   positiveColor?: string;
   negativeColor?: string;
   boundaryIcons?: StartEndIcon;
-  exchengeIcons?: StartEndIcon;
+  exchangeIcons?: StartEndIcon;
   rtl?: boolean;
   className?: string;
 }
 
 const Footer: React.FC<
   Props &
-    ExchengeSettingType &
+    ExchangeSettingType &
     BoundarySettingType &
     HTMLAttributes<HTMLDivElement>
 > = ({
   className,
-  exchengeIcons = { start: <ExchengeStartIcons />, end: <ExchengeEndIcons /> },
+  exchangeIcons = { start: <ExchangeStartIcons />, end: <ExchangeEndIcons /> },
   boundaryIcons = { start: <BoundaryStartIcon />, end: <BoundaryEndIcon /> },
   rtl,
   positiveColor,
   negativeColor,
-  exchengeEndLabel = "default_exchengeEndLabel",
-  exchengeStartLabel = "default_exchengeStartLabel",
+  exchangeEndLabel = "default_exchangeEndLabel",
+  exchangeStartLabel = "default_exchangeStartLabel",
   boundaryStartLabel = "default_boundaryStartLabel",
   boundaryEndLabel = "default_boundaryEndLabel",
   boundaryData,
@@ -60,13 +60,13 @@ const Footer: React.FC<
       </div>
       <div className="flex flex-col ">
         <div className="flex items-center gap-2 justify-between">
-          <span>{exchengeIcons.start}</span>
-          <span>{exchengeStartLabel}</span>
+          <span>{exchangeIcons.start}</span>
+          <span>{exchangeStartLabel}</span>
           <span>({seprate(exchangeData[0])})</span>
         </div>
         <div className="flex items-center gap-2 justify-between">
-          <span>{exchengeIcons.end}</span>
-          <span>{exchengeEndLabel}</span>
+          <span>{exchangeIcons.end}</span>
+          <span>{exchangeEndLabel}</span>
           <span>({seprate(exchangeData[1])})</span>
         </div>
       </div>
