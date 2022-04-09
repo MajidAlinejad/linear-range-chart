@@ -96,7 +96,7 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
                 style={{
                   backgroundColor: positiveColor,
                 }}
-                className={`absolute right-1/2 translate-x-1/2 -top-8 after:z-0 text-white font-semibold rounded px-1 `}
+                className={`absolute right-1/2 translate-x-1/2 -top-8 after:z-0 text-white font-semibold text-sm rounded px-1 `}
               >
                 {boundaryData[1]}
                 <div className="absolute left-0 flex w-full justify-center -mb-2">
@@ -164,7 +164,7 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
                 style={{
                   backgroundColor: negativeColor,
                 }}
-                className={`absolute right-1/2 translate-x-1/2 -top-8 after:z-0 text-white font-semibold rounded px-1 `}
+                className={`absolute right-1/2 translate-x-1/2 -top-8 after:z-0 text-white font-semibold text-sm rounded px-1 `}
               >
                 {boundaryData[0]}
                 <div className="absolute left-0 flex w-full justify-center -mb-2">
@@ -183,23 +183,6 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
         )}
         {/*  */}
       </div>
-
-      {/*  */}
-
-      {/* <div
-        style={{
-          transform: `translateX(${(position[1] / 2) * 100}%)`,
-          color: positiveColor,
-        }}
-        className={`absolute -top-6 z-20 left-0 w-full`}
-      >
-        {React.cloneElement(boundaryIcons.end, {
-          className:
-            boundaryIcons.end.props.className +
-            " absolute right-1/2 translate-x-1/2",
-        })}
-      </div> */}
-      {/*  */}
     </div>
   );
 };
