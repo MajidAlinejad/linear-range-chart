@@ -1,13 +1,65 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
-import { exampleOptions } from "./Constant/exampleProps";
 import LinearRangeChart from "./LinearRangeChart";
+import { RandomBetween } from "./LinearRangeChart/helper";
+export type IAppProps = {
+  demo?: boolean;
+  dark?: boolean;
+  data: ILinearRangeChartApi;
+};
 
-function App() {
+//@ts-ignore
+var inter;
+function App({ demo, dark, data }: IAppProps) {
+  const [demoData, setDemoData] = useState(data);
+
+  const random = () => {
+    const boundary0 =
+      data.thresholdData &&
+      RandomBetween(data.thresholdData[0], data.thresholdData[1]);
+    const boundary1 =
+      data.thresholdData &&
+      RandomBetween(data.thresholdData[0], data.thresholdData[1]);
+    const exchange0 =
+      data.thresholdData &&
+      RandomBetween(data.thresholdData[0], data.thresholdData[1]);
+    const exchange1 =
+      data.thresholdData &&
+      RandomBetween(data.thresholdData[0], data.thresholdData[1]);
+    boundary0 &&
+      boundary1 &&
+      exchange0 &&
+      exchange1 &&
+      setDemoData({
+        ...data,
+        boundaryData: [boundary0, boundary1],
+        exchangeData: [exchange0, exchange1],
+      });
+  };
+
+  const start = () => {
+    //@ts-ignore
+    inter && clearInterval(inter);
+    inter = setInterval(random, 400);
+  };
+
+  const stop = () => {
+    //@ts-ignore
+    inter && clearInterval(inter);
+    setDemoData(data);
+  };
+
+  useEffect(() => {
+    demo ? start() : stop();
+  }, [demo, data]);
+
   return (
-    <div className=" px-20 ">
+    <div
+      style={{ height: "calc( 100vh - 40px )" }}
+      className={`px-20 ${dark ? "dark bg-gray-800" : ""}`}
+    >
       <span className="hidden">LinearRangeChart</span>
-      <LinearRangeChart {...exampleOptions} />
+      <LinearRangeChart {...demoData} />
     </div>
   );
 }

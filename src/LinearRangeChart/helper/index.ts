@@ -21,3 +21,7 @@ export const positionPercentage = (
     ) / 100;
   return position > 100 ? 100 : position;
 };
+
+export const RandomBetween = (min: number, max: number): number => {
+  return Math.floor((Math.random() * (max - min + 1) + min) * 100) / 100;
+};

@@ -1,9 +1,6 @@
 import React, { HTMLAttributes, useEffect, useState } from "react";
 import { positionPercentage } from "src/LinearRangeChart/helper";
-import {
-  ExchangeEndIcons,
-  ExchangeStartIcons,
-} from "src/LinearRangeChart/Icons";
+import { DotIcon, ExcludeDotIcon } from "src/LinearRangeChart/Icons";
 
 interface Props {
   exchangeData: twoParameterArray;
@@ -14,8 +11,8 @@ interface Props {
 
 const Exchange: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
   exchangeIcons = {
-    start: <ExchangeStartIcons />,
-    end: <ExchangeEndIcons />,
+    start: <DotIcon className="-translate-y-1" />,
+    end: <ExcludeDotIcon className="-translate-y-1" />,
   },
   exchangeData,
   exchangeSetting,
@@ -29,29 +26,29 @@ const Exchange: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
   }, [thresholdData, exchangeData]);
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full overflow-hidden h-12 -mb-12 -top-6 ">
       <span
         style={{ transform: `translateX(${position[0]}%)` }}
-        className={`absolute -top-6 z-20 left-0 w-full ${exchangeSetting?.exchangeStartClassName}`}
+        className={`absolute duration-300 top-0 z-20 left-0 w-full ${exchangeSetting?.exchangeStartClassName}`}
       >
-        <span className="relative w-0 ">
+        <span className="absolute w-0 h-6 ">
           {React.cloneElement(exchangeIcons.start, {
             className:
               exchangeIcons.start.props.className +
-              " absolute right-1/2 translate-x-1/2",
+              " absolute right-1/2 translate-x-1/2 ",
           })}
         </span>
       </span>
 
       <span
         style={{ transform: `translateX(${position[1]}%)` }}
-        className={`absolute top-0.5 z-20 left-0 w-full ${exchangeSetting?.exchangeEndClassName}`}
+        className={`absolute duration-300 top-7 z-20 left-0  w-full ${exchangeSetting?.exchangeEndClassName}`}
       >
-        <span className="relative w-0 ">
+        <span className="absolute w-0 h-6 ">
           {React.cloneElement(exchangeIcons.end, {
             className:
               exchangeIcons.end.props.className +
-              " absolute right-1/2 translate-x-1/2",
+              " absolute right-1/2 translate-x-1/2 ",
           })}
         </span>
       </span>

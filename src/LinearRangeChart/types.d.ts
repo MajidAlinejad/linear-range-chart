@@ -54,7 +54,6 @@ interface ILinearRangeChartApi {
    * BOOLEAN
    */
   footer?: boolean;
-  demo?: boolean;
   rtl?: boolean;
   ruler?: boolean;
   positiveColor?: string;
@@ -63,7 +62,7 @@ interface ILinearRangeChartApi {
   /**
    * DATA
    */
-  thresholdData: twoParameterArray;
+  thresholdData?: twoParameterArray;
   boundaryData: twoParameterArray;
   exchangeData: twoParameterArray;
   originData: number;

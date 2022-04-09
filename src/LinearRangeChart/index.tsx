@@ -8,22 +8,6 @@ import ThresholdEnd from "./components/ThresholdEnd";
 import ThresholdStart from "./components/ThresholdStart";
 import "./styles.css";
 const LinearRangeChart = (props: ILinearRangeChartApi) => {
-  // const [xs, setXs] = useState([0, 0]);
-
-  // const random = () => {
-  //   const a = Math.floor(Math.random() * 100) / 100;
-  //   const b = Math.floor(Math.random() * 100) / 100;
-  //   setXs([a, b]);
-  // };
-
-  // const start = () => {
-  //   setInterval(random, 1000);
-  // };
-
-  // useEffect(() => {
-  //   start();
-  // }, []);
-
   const {
     thresholdData,
     originData,
@@ -47,63 +31,73 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
   } = props;
   return (
     <div style={{ minWidth: "280px" }} className="w-full flex flex-col ">
-      {/* Upper numbers */}
-      <div className="relative w-full inline-flex h-9 items-end  ">
-        <ThresholdStart
-          data={thresholdData[0]}
-          className={thresholdSetting?.thresholdStartClassName}
-          icon={thresholdIcons?.start}
-        />
-        <Origin
-          data={originData}
-          thresholdData={thresholdData}
-          {...originSetting}
-          icon={originIcons}
-        />
-        <ThresholdEnd
-          data={thresholdData[1]}
-          className={thresholdSetting?.thresholdEndClassName}
-          icon={thresholdIcons?.end}
-        />
-      </div>
-      {/*  */}
-      {/* Ruler */}
-      <div className="relative w-full inline-flex ">
-        <Ruler thresholdData={thresholdData} ruler={ruler} {...rulerSetting}>
-          <Exchange
-            exchangeData={exchangeData}
-            exchangeSetting={exchangeSetting}
-            thresholdData={thresholdData}
-            exchangeIcons={exchangeIcons}
-          />
-          <Boundary
-            boundaryData={boundaryData}
-            originData={originData}
-            boundarySetting={boundarySetting}
-            thresholdData={thresholdData}
-            boundaryIcons={boundaryIcons}
-            negativeColor={negativeColor}
-            positiveColor={positiveColor}
-          />
-        </Ruler>
-      </div>
-      {/*  */}
-      {/* Footer */}
-      {footer ? (
-        <Footer
-          {...footerSetting}
-          exchangeData={exchangeData}
-          boundaryData={boundaryData}
-          rtl={rtl}
-          positiveColor={positiveColor}
-          negativeColor={negativeColor}
-          {...exchangeSetting}
-          {...boundarySetting}
-          boundaryIcons={boundaryIcons}
-          exchangeIcons={exchangeIcons}
-        />
+      {thresholdData ? (
+        <>
+          {/* Upper numbers */}
+          <div className="relative w-full inline-flex h-9 items-end  ">
+            <ThresholdStart
+              data={thresholdData[0]}
+              className={thresholdSetting?.thresholdStartClassName}
+              icon={thresholdIcons?.start}
+            />
+            <Origin
+              data={originData}
+              thresholdData={thresholdData}
+              {...originSetting}
+              icon={originIcons}
+            />
+            <ThresholdEnd
+              data={thresholdData[1]}
+              className={thresholdSetting?.thresholdEndClassName}
+              icon={thresholdIcons?.end}
+            />
+          </div>
+          {/*  */}
+          {/* Ruler */}
+          <div className="relative w-full inline-flex ">
+            <Ruler
+              thresholdData={thresholdData}
+              ruler={ruler}
+              {...rulerSetting}
+            >
+              <Exchange
+                exchangeData={exchangeData}
+                exchangeSetting={exchangeSetting}
+                thresholdData={thresholdData}
+                exchangeIcons={exchangeIcons}
+              />
+              <Boundary
+                boundaryData={boundaryData}
+                originData={originData}
+                boundarySetting={boundarySetting}
+                thresholdData={thresholdData}
+                boundaryIcons={boundaryIcons}
+                negativeColor={negativeColor}
+                positiveColor={positiveColor}
+              />
+            </Ruler>
+          </div>
+          {/*  */}
+          {/* Footer */}
+          {footer ? (
+            <Footer
+              exchangeData={exchangeData}
+              boundaryData={boundaryData}
+              rtl={rtl}
+              positiveColor={positiveColor}
+              negativeColor={negativeColor}
+              {...exchangeSetting}
+              {...boundarySetting}
+              className={footerSetting?.className}
+              boundaryIcons={boundaryIcons}
+              exchangeIcons={exchangeIcons}
+            />
+          ) : (
+            ""
+          )}
+        </>
       ) : (
-        ""
+        <></>
       )}
     </div>
   );

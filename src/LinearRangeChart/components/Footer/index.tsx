@@ -1,11 +1,6 @@
 import React, { HTMLAttributes } from "react";
 import { seprate } from "src/LinearRangeChart/helper";
-import {
-  BoundaryEndIcon,
-  BoundaryStartIcon,
-  ExchangeEndIcons,
-  ExchangeStartIcons,
-} from "src/LinearRangeChart/Icons";
+import { DotIcon, ExcludeDotIcon } from "src/LinearRangeChart/Icons";
 
 interface Props {
   exchangeData: twoParameterArray;
@@ -15,7 +10,6 @@ interface Props {
   boundaryIcons?: StartEndIcon;
   exchangeIcons?: StartEndIcon;
   rtl?: boolean;
-  className?: string;
 }
 
 const Footer: React.FC<
@@ -25,8 +19,8 @@ const Footer: React.FC<
     HTMLAttributes<HTMLDivElement>
 > = ({
   className,
-  exchangeIcons = { start: <ExchangeStartIcons />, end: <ExchangeEndIcons /> },
-  boundaryIcons = { start: <BoundaryStartIcon />, end: <BoundaryEndIcon /> },
+  exchangeIcons = { start: <DotIcon />, end: <ExcludeDotIcon /> },
+  boundaryIcons,
   rtl,
   positiveColor,
   negativeColor,
@@ -39,19 +33,27 @@ const Footer: React.FC<
 }) => {
   return (
     <div
-      className={`flex justify-between p-2 mt-5 border-solid border-t border-gray-100 ${className}`}
+      className={`flex justify-between p-2 mt-7 border-solid border-t border-gray-100 ${className}`}
       dir={rtl ? "rtl" : "ltr"}
     >
       <div className="flex flex-col">
         <div className="flex items-center gap-2 justify-between">
-          <span style={{ color: negativeColor }}>{boundaryIcons.start}</span>
+          {boundaryIcons ? (
+            <span style={{ color: negativeColor }}>{boundaryIcons.start}</span>
+          ) : (
+            <></>
+          )}
           <span style={{ color: negativeColor }}>{boundaryStartLabel}</span>
           <span style={{ color: negativeColor }}>
             ({seprate(boundaryData[0])})
           </span>
         </div>
         <div className="flex items-center gap-2 justify-between">
-          <span style={{ color: positiveColor }}>{boundaryIcons.end}</span>
+          {boundaryIcons ? (
+            <span style={{ color: positiveColor }}>{boundaryIcons.end}</span>
+          ) : (
+            <></>
+          )}
           <span style={{ color: positiveColor }}>{boundaryEndLabel}</span>
           <span style={{ color: positiveColor }}>
             ({seprate(boundaryData[1])})

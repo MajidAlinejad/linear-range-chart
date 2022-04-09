@@ -5,6 +5,6 @@ import { exampleOptions } from "../Constant/exampleProps";
 
 test("renders learn react link", () => {
   render(<LinearRangeChart {...exampleOptions} />);
-  const linkElement = screen.getByText(/learn react/i);
+  const linkElement = screen.getByText(/LinearRangeChart/i);
   expect(linkElement).toBeInTheDocument();
 });
