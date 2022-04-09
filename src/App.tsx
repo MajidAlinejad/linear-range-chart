@@ -40,7 +40,7 @@ function App({ demo, dark, data }: IAppProps) {
   const start = () => {
     //@ts-ignore
     inter && clearInterval(inter);
-    inter = setInterval(random, 400);
+    inter = setInterval(random, 1000);
   };
 
   const stop = () => {

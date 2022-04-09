@@ -64,6 +64,7 @@ export const exampleTraderOptions: ILinearRangeChartApi = {
     boundaryStartLabel: "کمترین قیمت",
     boundaryEndLabel: "بیشترین قیمت",
     className: "h-2",
+    badge: true,
   },
   exchangeSetting: {
     exchangeStartLabel: "اولین قیمت",

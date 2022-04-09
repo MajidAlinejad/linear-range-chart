@@ -31,6 +31,7 @@ interface BoundarySettingType {
   boundaryStartLabel?: string;
   boundaryEndLabel?: string;
   className?: string;
+  badge?: boolean;
 }
 /**  OriginSettingType */
 

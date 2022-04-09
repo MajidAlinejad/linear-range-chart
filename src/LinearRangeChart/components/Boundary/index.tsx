@@ -1,5 +1,6 @@
 import React, { HTMLAttributes, useEffect, useState } from "react";
 import { positionPercentage } from "src/LinearRangeChart/helper";
+import { TriangleIcon } from "src/LinearRangeChart/Icons";
 
 interface Props {
   boundaryData: twoParameterArray;
@@ -56,7 +57,7 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
             transform: `scaleX(${position[1]})`,
             backgroundColor: positiveColor,
           }}
-          className={`w-full h-full opacity-90 duration-300 origin-left ${boundarySetting?.boundaryEndClassName} `}
+          className={`w-full h-full opacity-90 duration-300 origin-left  ${boundarySetting?.boundaryEndClassName} `}
         ></div>
 
         {boundaryIcons ? (
@@ -73,6 +74,40 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
                   boundaryIcons?.end.props.className +
                   " absolute right-1/2 translate-x-1/2 ",
               })}
+            </div>
+          </div>
+        ) : (
+          <></>
+        )}
+
+        {boundarySetting?.badge ? (
+          <div
+            className={`absolute z-20 w-full left-0 h-2 duration-300 top-0  ${
+              position[1] * 100 === 0 ? "opacity-0 " : ""
+            }`}
+          >
+            <div
+              style={{
+                transform: `translateX(${position[1] * 100 - 50}%)`,
+              }}
+              className="origin-right duration-300 "
+            >
+              <p
+                style={{
+                  backgroundColor: positiveColor,
+                }}
+                className={`absolute right-1/2 translate-x-1/2 -top-8 after:z-0 text-white font-semibold rounded px-1 `}
+              >
+                {boundaryData[1]}
+                <div className="absolute left-0 flex w-full justify-center -mb-2">
+                  <TriangleIcon
+                    style={{
+                      color: positiveColor,
+                    }}
+                    className="rotate-180 scale-75 scale-x-110 -mt-1 "
+                  />
+                </div>
+              </p>
             </div>
           </div>
         ) : (
@@ -111,6 +146,42 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
         ) : (
           <></>
         )}
+
+        {boundarySetting?.badge ? (
+          <div
+            className={`absolute z-20 w-full right-0  duration-300 h-2 top-0  ${
+              position[0] * 100 === 0 ? "opacity-0 " : ""
+            }`}
+          >
+            <div
+              style={{
+                transform: `translateX(${-(position[0] * 100) + 50}%)`,
+                color: negativeColor,
+              }}
+              className="origin-right duration-300 "
+            >
+              <p
+                style={{
+                  backgroundColor: negativeColor,
+                }}
+                className={`absolute right-1/2 translate-x-1/2 -top-8 after:z-0 text-white font-semibold rounded px-1 `}
+              >
+                {boundaryData[0]}
+                <div className="absolute left-0 flex w-full justify-center -mb-2">
+                  <TriangleIcon
+                    style={{
+                      color: negativeColor,
+                    }}
+                    className="rotate-180 scale-75 scale-x-110 -mt-1 "
+                  />
+                </div>
+              </p>
+            </div>
+          </div>
+        ) : (
+          <></>
+        )}
+        {/*  */}
       </div>
 
       {/*  */}
