@@ -28,6 +28,7 @@ export const Trader = Default.bind({});
 Trader.args = {
   demo: false,
   dark: false,
+  disable: false,
   updateTime: 500,
   data: {
     ...exampleTraderOptions,
@@ -44,6 +45,7 @@ export const Mobile = Default.bind({});
 Mobile.args = {
   demo: false,
   dark: false,
+  disable: false,
   updateTime: 500,
   data: {
     ...exampleMobileOptions,

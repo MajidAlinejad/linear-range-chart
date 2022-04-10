@@ -1,5 +1,6 @@
 import React from "react";
 import Boundary from "./components/Boundary";
+import Disabled from "./components/Disabled";
 import Exchange from "./components/Exchange";
 import Footer from "./components/Footer";
 import Origin from "./components/Origin";
@@ -97,7 +98,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
           )}
         </>
       ) : (
-        <></>
+        <Disabled ruler={ruler} rulerSetting={rulerSetting} />
       )}
     </div>
   );
