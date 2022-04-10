@@ -31,7 +31,7 @@ const Exchange: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
         style={{ transform: `translateX(${position[0]}%)` }}
         className={`absolute duration-300 top-0 z-20 left-0 w-full ${exchangeSetting?.exchangeStartClassName}`}
       >
-        <span className="absolute w-0 h-6 ">
+        <span className="absolute w-0 h-6 " title={exchangeData[0].toString()}>
           {React.cloneElement(exchangeIcons.start, {
             className:
               exchangeIcons.start.props.className +
@@ -44,7 +44,7 @@ const Exchange: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
         style={{ transform: `translateX(${position[1]}%)` }}
         className={`absolute duration-300 top-7 z-20 left-0  w-full ${exchangeSetting?.exchangeEndClassName}`}
       >
-        <span className="absolute w-0 h-6 ">
+        <span className="absolute w-0 h-6 " title={exchangeData[1].toString()}>
           {React.cloneElement(exchangeIcons.end, {
             className:
               exchangeIcons.end.props.className +
