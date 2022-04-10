@@ -12,7 +12,7 @@ import {
   OriginIcon,
   ThresholdStartIcon,
   TriangleIcon,
-} from "src/LinearRangeChart/Icons";
+} from "../../Icons";
 
 export default {
   title: "Demo",

@@ -31,7 +31,11 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
     rtl,
   } = props;
   return (
-    <div style={{ minWidth: "280px" }} className="w-full flex flex-col ">
+    <div
+      dir="ltr"
+      style={{ minWidth: "280px" }}
+      className="w-full flex flex-col "
+    >
       {thresholdData ? (
         <>
           {/* Upper numbers */}

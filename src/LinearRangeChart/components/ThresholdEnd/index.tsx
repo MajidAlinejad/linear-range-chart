@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { seprate } from "src/LinearRangeChart/helper";
+import { seprate } from "../../helper";
 
 type Props = {
   data: number;

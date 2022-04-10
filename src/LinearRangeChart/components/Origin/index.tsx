@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { positionPercentage, seprate } from "src/LinearRangeChart/helper";
+import { positionPercentage, seprate } from "../../helper";
 type Props = {
   data: number;
   icon?: JSX.Element;

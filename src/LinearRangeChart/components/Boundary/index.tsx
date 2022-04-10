@@ -1,5 +1,5 @@
 import React, { HTMLAttributes, useEffect, useState } from "react";
-import { positionPercentage } from "src/LinearRangeChart/helper";
+import { positionPercentage } from "../../helper";
 import { boundaryNegative } from "./boundaryNegative";
 import { boundaryPositive } from "./boundaryPositive";
 

@@ -1,6 +1,6 @@
 import React, { HTMLAttributes, useEffect, useState } from "react";
-import { positionPercentage } from "src/LinearRangeChart/helper";
-import { DotIcon, ExcludeDotIcon } from "src/LinearRangeChart/Icons";
+import { positionPercentage } from "../../helper";
+import { DotIcon, ExcludeDotIcon } from "../../Icons";
 
 interface Props {
   exchangeData: twoParameterArray;

@@ -1,5 +1,5 @@
 import React from "react";
-import { TriangleIcon } from "src/LinearRangeChart/Icons";
+import { TriangleIcon } from "../../Icons";
 
 export function boundaryNegative(
   origin: number,

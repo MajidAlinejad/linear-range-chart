@@ -1,6 +1,6 @@
 import React, { HTMLAttributes } from "react";
-import { seprate } from "src/LinearRangeChart/helper";
-import { DotIcon, ExcludeDotIcon } from "src/LinearRangeChart/Icons";
+import { seprate } from "../../helper";
+import { DotIcon, ExcludeDotIcon } from "../../Icons";
 
 interface Props {
   exchangeData: twoParameterArray;
