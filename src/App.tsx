@@ -5,12 +5,13 @@ import { RandomBetween } from "./LinearRangeChart/helper";
 export type IAppProps = {
   demo?: boolean;
   dark?: boolean;
+  updateTime?: number;
   data: ILinearRangeChartApi;
 };
 
 //@ts-ignore
 var inter;
-function App({ demo, dark, data }: IAppProps) {
+function App({ demo, dark, updateTime = 1000, data }: IAppProps) {
   const [demoData, setDemoData] = useState(data);
 
   const random = () => {
@@ -40,7 +41,7 @@ function App({ demo, dark, data }: IAppProps) {
   const start = () => {
     //@ts-ignore
     inter && clearInterval(inter);
-    inter = setInterval(random, 1000);
+    inter = setInterval(random, updateTime);
   };
 
   const stop = () => {

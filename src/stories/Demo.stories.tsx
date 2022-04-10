@@ -28,6 +28,7 @@ export const Trader = Default.bind({});
 Trader.args = {
   demo: false,
   dark: false,
+  updateTime: 500,
   data: {
     ...exampleTraderOptions,
     exchangeIcons: {
@@ -43,6 +44,7 @@ export const Mobile = Default.bind({});
 Mobile.args = {
   demo: false,
   dark: false,
+  updateTime: 500,
   data: {
     ...exampleMobileOptions,
     thresholdIcons: {
@@ -51,8 +53,8 @@ Mobile.args = {
     },
     originIcons: <OriginIcon className="dark:text-white" />,
     boundaryIcons: {
-      start: <BoundaryStartIcon className="-top-1.5 " />,
-      end: <BoundaryEndIcon className="-top-1.5 " />,
+      start: <BoundaryStartIcon className="top-0.5" />,
+      end: <BoundaryEndIcon className="top-0.5" />,
     },
     exchangeIcons: {
       start: <ExchangeStartIcons className="dark:text-white" />,

@@ -45,8 +45,8 @@ Mobile.args = {
   },
   originIcons: <OriginIcon />,
   boundaryIcons: {
-    start: <BoundaryStartIcon className="-top-1.5" />,
-    end: <BoundaryEndIcon className="-top-1.5" />,
+    start: <BoundaryStartIcon className="top-0.5" />,
+    end: <BoundaryEndIcon className="top-0.5" />,
   },
   exchangeIcons: {
     start: <ExchangeStartIcons className="dark:text-white" />,
