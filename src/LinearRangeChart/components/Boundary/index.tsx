@@ -47,7 +47,10 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
 
   return (
     <div
-      className={` absolute top-0 z-10 w-full ${boundarySetting?.className}`}
+      // style={{
+      //   padding: "0 20px",
+      // }}
+      className={`  lc-absolute lc-top-0 lc-z-10  lc-w-full ${boundarySetting?.className}`}
     >
       {boundaryPositive(
         origin,
@@ -55,7 +58,9 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
         positiveColor,
         boundarySetting,
         boundaryIcons,
-        boundaryData
+        boundaryData,
+        thresholdData,
+        originData
       )}
 
       {boundaryNegative(
@@ -64,7 +69,9 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
         negativeColor,
         boundarySetting,
         boundaryIcons,
-        boundaryData
+        boundaryData,
+        thresholdData,
+        originData
       )}
     </div>
   );

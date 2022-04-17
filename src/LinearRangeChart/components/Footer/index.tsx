@@ -33,11 +33,11 @@ const Footer: React.FC<
 }) => {
   return (
     <div
-      className={`flex justify-between p-2 mt-7 border-solid border-t border-gray-100 ${className}`}
+      className={`lc-flex lc-justify-between  lc-p-2 lc-mt-7  lc-border-solid  lc-border-t lc-border-gray-100 ${className}`}
       dir={rtl ? "rtl" : "ltr"}
     >
-      <div className="flex flex-col">
-        <div className="flex items-center gap-2 justify-between">
+      <div className="lc-flex  lc-flex-col ">
+        <div className="lc-flex  lc-items-center  lc-gap-2 lc-justify-between ">
           {boundaryIcons ? (
             <span style={{ color: negativeColor }}>{boundaryIcons.start}</span>
           ) : (
@@ -48,7 +48,7 @@ const Footer: React.FC<
             ({seprate(boundaryData[0])})
           </span>
         </div>
-        <div className="flex items-center gap-2 justify-between">
+        <div className="lc-flex  lc-items-center  lc-gap-2 lc-justify-between ">
           {boundaryIcons ? (
             <span style={{ color: positiveColor }}>{boundaryIcons.end}</span>
           ) : (
@@ -60,13 +60,13 @@ const Footer: React.FC<
           </span>
         </div>
       </div>
-      <div className="flex flex-col ">
-        <div className="flex items-center gap-2 justify-between">
+      <div className="lc-flex  lc-flex-col  ">
+        <div className="lc-flex  lc-items-center  lc-gap-2 lc-justify-between ">
           <span>{exchangeIcons.start}</span>
           <span>{exchangeStartLabel}</span>
           <span>({seprate(exchangeData[0])})</span>
         </div>
-        <div className="flex items-center gap-2 justify-between">
+        <div className="lc-flex  lc-items-center  lc-gap-2 lc-justify-between ">
           <span>{exchangeIcons.end}</span>
           <span>{exchangeEndLabel}</span>
           <span>({seprate(exchangeData[1])})</span>

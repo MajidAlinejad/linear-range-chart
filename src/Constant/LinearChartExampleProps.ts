@@ -11,28 +11,29 @@ export const exampleOptions: ILinearRangeChartApi = {
   rulerSetting: {
     step: 3,
     degree: 6,
-    className: "border-solid border-slate-300 border-t-8",
-    rulerClassName: "text-gray-400 h-10 bg-slate-100",
+    className: "lc-border-solid lc-border-slate-300 lc-border-t-8",
+    rulerClassName: "lc-text-gray-400 lc-h-10 lc-bg-slate-100",
     threshold: true,
   },
   thresholdSetting: {
-    thresholdStartClassName: "hidden",
-    thresholdEndClassName: "hidden",
+    thresholdStartClassName: "lc-hidden",
+    thresholdEndClassName: "lc-hidden",
   },
   originSetting: {
-    className: "text-sm bg-slate-200 text-slate-400 px-2 py-1 mb-2 rounded",
+    className:
+      "lc-text-sm lc-bg-slate-200 lc-text-slate-400 lc-px-2 lc-py-1 lc-mb-2 lc-rounded",
   },
   boundarySetting: {
     boundaryStartLabel: "کمترین قیمت",
     boundaryEndLabel: "بیشترین قیمت",
-    className: "h-2",
+    className: "lc-h-2",
   },
   exchangeSetting: {
     exchangeStartLabel: "اولین قیمت",
     exchangeEndLabel: "آخرین قیمت ",
   },
   footerSetting: {
-    className: "text-slate-600",
+    className: "lc-text-slate-600",
   },
 };
 
@@ -49,31 +50,34 @@ export const exampleTraderOptions: ILinearRangeChartApi = {
   rulerSetting: {
     step: 3,
     degree: 6,
-    className: "border-solid border-slate-300 border-t-8",
-    rulerClassName: "text-gray-400 h-6",
+    className: "lc-border-solid lc-border-slate-300 lc-border-t-8",
+    rulerClassName: "lc-text-gray-400 lc-h-6",
     threshold: true,
   },
   thresholdSetting: {
-    thresholdStartClassName: "hidden",
-    thresholdEndClassName: "hidden",
+    thresholdStartClassName: "lc-hidden",
+    thresholdEndClassName: "lc-hidden",
   },
   originSetting: {
-    className: "text-sm bg-slate-200 text-slate-400 px-2 py-1 mb-2 rounded",
+    className:
+      "lc-text-sm lc-bg-slate-200 lc-text-slate-400 lc-px-2 lc-py-1 lc-mb-2 lc-rounded",
   },
   boundarySetting: {
     boundaryStartLabel: "کمترین قیمت",
     boundaryEndLabel: "بیشترین قیمت",
-    className: "h-2",
-    boundaryStartClassName: "h-2",
-    boundaryEndClassName: "h-2",
+    className: "lc-h-2",
+    boundaryStartClassName: "lc-h-2",
+    boundaryEndClassName: "lc-h-2",
     badge: true,
   },
   exchangeSetting: {
     exchangeStartLabel: "اولین قیمت",
     exchangeEndLabel: "آخرین قیمت ",
+    exchangeEndClassName: "lc-top-6",
+    exchangeStartClassName: "lc-top-1",
   },
   footerSetting: {
-    className: "text-slate-600",
+    className: "lc-text-slate-600",
   },
 };
 
@@ -90,26 +94,29 @@ export const exampleMobileOptions: ILinearRangeChartApi = {
   rulerSetting: {
     step: 3,
     degree: 4,
-    className: "border-dashed border-gray-400 border-t-2 ",
-    rulerClassName: "text-gray-400 h-8 bg-slate-200",
+    className: "lc-border-dashed lc-border-gray-400 lc-border-t-2 ",
+    rulerClassName: "lc-text-gray-400 lc-h-8 lc-bg-slate-200",
   },
   thresholdSetting: {
-    thresholdStartClassName: "text-sm dark:text-white",
-    thresholdEndClassName: "text-sm dark:text-white",
+    thresholdStartClassName: "lc-text-sm dark:lc-text-white",
+    thresholdEndClassName: "lc-text-sm dark:lc-text-white",
   },
   originSetting: {
-    className: "text-sm dark:text-white",
+    className: "lc-text-sm dark:lc-text-white ",
   },
   boundarySetting: {
     boundaryStartLabel: "کمترین قیمت",
     boundaryEndLabel: "بیشترین قیمت",
-    className: "h-1",
+    className: "lc-h-1",
   },
   exchangeSetting: {
     exchangeStartLabel: "اولین قیمت",
     exchangeEndLabel: "آخرین قیمت ",
+    exchangeEndClassName: "lc-top-5",
+    exchangeStartClassName: "-lc-top-1",
   },
   footerSetting: {
-    className: "text-slate-600 mt-10 dark:text-gray-100 dark:border-gray-600",
+    className:
+      "lc-text-slate-600 lc-mt-10 dark:lc-text-gray-100 dark:lc-border-gray-600",
   },
 };

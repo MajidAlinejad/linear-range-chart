@@ -10,7 +10,7 @@ const Origin: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
   data,
   thresholdData,
   icon,
-  className = "text-sm",
+  className = " lc-text-sm ",
 }) => {
   const textRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -26,7 +26,7 @@ const Origin: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
   return (
     <div
       style={{ left: `calc(${position}% - ${width}px)` }}
-      className="flex flex-col items-center absolute"
+      className="lc-flex  lc-flex-col   lc-items-center  lc-absolute"
     >
       <div ref={textRef} className={className}>
         {seprate(data)}

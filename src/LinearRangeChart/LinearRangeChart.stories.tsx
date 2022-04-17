@@ -8,7 +8,7 @@ import {
   exampleMobileOptions,
   exampleOptions,
   exampleTraderOptions,
-} from "../Constant/exampleProps";
+} from "../Constant/LinearChartExampleProps";
 import {
   BoundaryEndIcon,
   BoundaryStartIcon,
@@ -40,17 +40,17 @@ export const Mobile = Template.bind({});
 Mobile.args = {
   ...exampleMobileOptions,
   thresholdIcons: {
-    start: <ThresholdStartIcon className="dark:text-white" />,
-    end: <ThresholdStartIcon className="dark:text-white" />,
+    start: <ThresholdStartIcon className="dark:lc-text-white" />,
+    end: <ThresholdStartIcon className="dark:lc-text-white" />,
   },
   originIcons: <OriginIcon />,
   boundaryIcons: {
-    start: <BoundaryStartIcon className="top-0.5" />,
-    end: <BoundaryEndIcon className="top-0.5" />,
+    start: <BoundaryStartIcon className="lc-top-0.5" />,
+    end: <BoundaryEndIcon className="lc-top-0.5" />,
   },
   exchangeIcons: {
-    start: <ExchangeStartIcons className="dark:text-white" />,
-    end: <ExchangeEndIcons className="dark:text-white" />,
+    start: <ExchangeStartIcons className="dark:lc-text-white" />,
+    end: <ExchangeEndIcons className="dark:lc-text-white" />,
   },
 };
 
@@ -58,7 +58,9 @@ export const Trader = Template.bind({});
 Trader.args = {
   ...exampleTraderOptions,
   exchangeIcons: {
-    start: <TriangleIcon className="rotate-180 text-gray-700" />,
-    end: <TriangleIcon className="text-gray-700" />,
+    start: (
+      <TriangleIcon className=" lc-rotate-180  lc-text-gray-700 lc-scale-75" />
+    ),
+    end: <TriangleIcon className=" lc-text-gray-700 lc-scale-75" />,
   },
 };

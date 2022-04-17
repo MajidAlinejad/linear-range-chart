@@ -59,9 +59,9 @@ function App({ demo, dark, disable, updateTime = 1000, data }: IAppProps) {
   return (
     <div
       style={{ height: "calc( 100vh - 40px )" }}
-      className={`px-20 ${dark ? "dark bg-gray-800" : ""}`}
+      className={` ${dark ? "dark:lc-bg-gray-800" : ""}`}
     >
-      <span className="hidden">LinearRangeChart</span>
+      <span className=" lc-hidden">LinearRangeChart</span>
       <LinearRangeChart {...demoData} />
     </div>
   );

@@ -7,35 +7,62 @@ export function boundaryPositive(
   positiveColor: string,
   boundarySetting: BoundarySettingType | undefined,
   boundaryIcons: StartEndIcon | undefined,
-  boundaryData: twoParameterArray
+  boundaryData: twoParameterArray,
+  thresholdData: twoParameterArray,
+  originData: number
 ) {
   return (
     <div
-      style={{ width: `${100 - origin}%`, left: `${origin}%` }}
-      className="w-full h-full absolute left-1/2"
+      style={{
+        width: `${100 - origin}%`,
+        left: `${origin}%`,
+      }}
+      className=" lc-w-full  lc-h-full  lc-absolute lc-left-1/2"
     >
       <div
-        style={{
-          transform: `scaleX(${position[1]})`,
-          backgroundColor: positiveColor,
-        }}
-        className={`w-full h-full opacity-90 duration-300 origin-left  ${boundarySetting?.boundaryEndClassName} `}
-      ></div>
+        className=" lc-w-full lc-h-full"
+        style={
+          (((originData - thresholdData[0]) * 100) /
+            (thresholdData[1] - thresholdData[0])) *
+            10 <
+          6
+            ? {
+                paddingRight: "10px",
+                paddingLeft: "10px",
+              }
+            : {
+                paddingRight: "10px",
+              }
+        }
+      >
+        <div
+          style={{
+            transform: `scaleX(${position[1]})`,
+            backgroundColor: positiveColor,
+          }}
+          className={` lc-w-full  lc-h-full   lc-opacity-90  lc-duration-300  lc-origin-left   ${boundarySetting?.boundaryEndClassName} `}
+        ></div>
+      </div>
 
-      <div className="relative w-full overflow-hidden h-6 -top-3 ">
+      <div className=" lc-relative  lc-w-full  lc-overflow-hidden  lc-h-6 -lc-top-3 ">
         {boundaryIcons ? (
-          <div className={`absolute z-20 w-full left-0 h-3 top-0 `}>
+          <div
+            className={` lc-absolute lc-z-20  lc-w-full lc-left-0 lc-h-3 lc-top-0 ${
+              position[1] * 100 === 0 ? " lc-opacity-0 " : ""
+            }`}
+          >
             <div
               style={{
                 transform: `translateX(${position[1] * 100 - 50}%)`,
                 color: positiveColor,
+                marginRight: "10px",
               }}
-              className="origin-right duration-300 "
+              className=" lc-origin-right  lc-duration-300 "
             >
               {React.cloneElement(boundaryIcons?.end, {
                 className:
                   boundaryIcons?.end.props.className +
-                  " absolute right-1/2 translate-x-1/2 ",
+                  "  lc-absolute lc-right-1/2 lc-translate-x-1/2 ",
               })}
             </div>
           </div>
@@ -44,18 +71,19 @@ export function boundaryPositive(
         )}
       </div>
 
-      <div className="relative w-full overflow-hidden h-20 -top-10 -translate-y-8 ">
+      <div className=" lc-relative  lc-w-full  lc-overflow-hidden  lc-h-20 -lc-top-10 -lc-translate-y-8 ">
         {boundarySetting?.badge ? (
           <div
-            className={`absolute z-20 w-full left-0 h-2 duration-300 top-0 translate-y-10 ${
-              position[1] * 100 === 0 ? "opacity-0 " : ""
+            className={` lc-absolute lc-z-20  lc-w-full lc-left-0 lc-h-2 lc-duration-300 lc-top-0 lc-translate-y-10 ${
+              position[1] * 100 === 0 ? " lc-opacity-0 " : ""
             }`}
           >
             <div
               style={{
                 transform: `translateX(${position[1] * 100 - 50}%)`,
+                marginRight: "10px",
               }}
-              className="origin-right duration-300 "
+              className=" lc-origin-right  lc-duration-300 "
             >
               <div
                 datatype={`${position[1] * 100}`}
@@ -65,19 +93,19 @@ export function boundaryPositive(
                     position[1] * 100 > 97 ? "0" : "50"
                   }%)`,
                 }}
-                className={`absolute right-1/2 translate-x-1/2 -top-8 after:z-0 text-white font-semibold text-sm rounded px-1 ${
-                  position[1] * 100 > 97 ? "rounded-br-none " : ""
+                className={` lc-absolute lc-right-1/2 lc-translate-x-1/2 -lc-top-8 after:lc-z-0  lc-text-white  lc-font-semibold  lc-text-sm   lc-rounded lc-px-1 ${
+                  position[1] * 100 > 97 ? "lc-rounded-br-none " : ""
                 } `}
               >
                 {boundaryData[1]}
-                <div className="absolute left-0 flex w-full justify-center overflow-hidden -mb-2">
+                <div className=" lc-absolute lc-left-0 lc-flex    lc-w-full  lc-justify-center  lc-overflow-hidden  -lc-mb-2">
                   <TriangleIcon
                     style={{
                       color: positiveColor,
                     }}
-                    className={`rotate-180 scale-75 scale-x-110 -mt-1 ${
+                    className={` lc-rotate-180 lc-scale-75 lc-scale-x-110  -lc-mt-1 ${
                       position[1] * 100 > 97
-                        ? " -mr-3.5 translate-x-full "
+                        ? " -lc-mr-3.5 lc-translate-x-full "
                         : " "
                     }`}
                   />

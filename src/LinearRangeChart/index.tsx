@@ -1,4 +1,5 @@
 import React from "react";
+import "./build.css";
 import Boundary from "./components/Boundary";
 import Disabled from "./components/Disabled";
 import Exchange from "./components/Exchange";
@@ -7,7 +8,6 @@ import Origin from "./components/Origin";
 import Ruler from "./components/Ruler";
 import ThresholdEnd from "./components/ThresholdEnd";
 import ThresholdStart from "./components/ThresholdStart";
-import "./styles.css";
 const LinearRangeChart = (props: ILinearRangeChartApi) => {
   const {
     thresholdData,
@@ -34,32 +34,37 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
     <div
       dir="ltr"
       style={{ minWidth: "280px" }}
-      className="w-full flex flex-col "
+      className=" lc-w-full lc-flex   lc-flex-col  "
     >
-      {thresholdData ? (
+      {thresholdData &&
+      thresholdData[0] < thresholdData[1] &&
+      originData >= thresholdData[0] &&
+      originData <= thresholdData[1] ? (
         <>
           {/* Upper numbers */}
-          <div className="relative w-full inline-flex h-9 items-end  ">
-            <ThresholdStart
-              data={thresholdData[0]}
-              className={thresholdSetting?.thresholdStartClassName}
-              icon={thresholdIcons?.start}
-            />
-            <Origin
-              data={originData}
-              thresholdData={thresholdData}
-              {...originSetting}
-              icon={originIcons}
-            />
-            <ThresholdEnd
-              data={thresholdData[1]}
-              className={thresholdSetting?.thresholdEndClassName}
-              icon={thresholdIcons?.end}
-            />
+          <div style={{ padding: "0 9px" }} className=" lc-w-full lc-h-full">
+            <div className=" lc-relative  lc-w-full  lc-inline-flex lc-h-9  lc-items-end    ">
+              <ThresholdStart
+                data={thresholdData[0]}
+                className={thresholdSetting?.thresholdStartClassName}
+                icon={thresholdIcons?.start}
+              />
+              <Origin
+                data={originData}
+                thresholdData={thresholdData}
+                {...originSetting}
+                icon={originIcons}
+              />
+              <ThresholdEnd
+                data={thresholdData[1]}
+                className={thresholdSetting?.thresholdEndClassName}
+                icon={thresholdIcons?.end}
+              />
+            </div>{" "}
           </div>
           {/*  */}
           {/* Ruler */}
-          <div className="relative w-full inline-flex ">
+          <div className=" lc-relative  lc-w-full  lc-inline-flex ">
             <Ruler
               thresholdData={thresholdData}
               ruler={ruler}

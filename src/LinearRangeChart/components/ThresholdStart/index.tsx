@@ -8,10 +8,10 @@ type Props = {
 };
 
 const ThresholdStart: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> =
-  ({ data, className = "text-sm", icon }) => {
+  ({ data, className = " lc-text-sm ", icon }) => {
     const textRef = useRef<HTMLDivElement>(null);
     return (
-      <div className="flex flex-col items-start absolute">
+      <div className="lc-flex  lc-flex-col   lc-items-start  lc-absolute">
         <div ref={textRef} className={className}>
           {seprate(data)}
         </div>

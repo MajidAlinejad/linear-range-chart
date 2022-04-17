@@ -3,7 +3,7 @@ import App, { IAppProps } from "src/App";
 import {
   exampleMobileOptions,
   exampleTraderOptions,
-} from "src/Constant/exampleProps";
+} from "src/Constant/LinearChartExampleProps";
 import {
   BoundaryEndIcon,
   BoundaryStartIcon,
@@ -12,7 +12,7 @@ import {
   OriginIcon,
   ThresholdStartIcon,
   TriangleIcon,
-} from "../../Icons";
+} from "src/LinearRangeChart/Icons";
 
 export default {
   title: "Demo",
@@ -34,9 +34,9 @@ Trader.args = {
     ...exampleTraderOptions,
     exchangeIcons: {
       start: (
-        <TriangleIcon className="rotate-180 text-gray-700 dark:text-white" />
+        <TriangleIcon className=" lc-rotate-180  lc-text-gray-700 dark:lc-text-white" />
       ),
-      end: <TriangleIcon className="text-gray-700 dark:text-white" />,
+      end: <TriangleIcon className=" lc-text-gray-700 dark:lc-text-white" />,
     },
   },
 };
@@ -50,17 +50,17 @@ Mobile.args = {
   data: {
     ...exampleMobileOptions,
     thresholdIcons: {
-      start: <ThresholdStartIcon className="dark:text-white" />,
-      end: <ThresholdStartIcon className="dark:text-white" />,
+      start: <ThresholdStartIcon className="dark:lc-text-white" />,
+      end: <ThresholdStartIcon className="dark:lc-text-white" />,
     },
-    originIcons: <OriginIcon className="dark:text-white" />,
+    originIcons: <OriginIcon className="dark:lc-text-white" />,
     boundaryIcons: {
-      start: <BoundaryStartIcon className="top-0.5" />,
-      end: <BoundaryEndIcon className="top-0.5" />,
+      start: <BoundaryStartIcon className="lc-top-0.5" />,
+      end: <BoundaryEndIcon className="lc-top-0.5" />,
     },
     exchangeIcons: {
-      start: <ExchangeStartIcons className="dark:text-white" />,
-      end: <ExchangeEndIcons className="dark:text-white" />,
+      start: <ExchangeStartIcons className="dark:lc-text-white" />,
+      end: <ExchangeEndIcons className="dark:lc-text-white" />,
     },
   },
 };

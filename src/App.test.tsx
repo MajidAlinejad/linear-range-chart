@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import React from "react";
 import App from "./App";
-import { exampleOptions } from "./Constant/exampleProps";
+import { exampleOptions } from "./Constant/LinearChartExampleProps";
 
 test("renders learn react link", () => {
   render(<App data={exampleOptions} />);

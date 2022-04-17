@@ -1,10 +1,26 @@
-# Getting Started with Create React App
+# RAMAND Price Slider React Component
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+# Explanation
+
+This project create duo to run component on standalone session and try situation's that can happen in real world with power of [StoryBook](https://storybook.js.org/).
+
+Storybook helps you build UI components in isolation from your app's business logic, data, and context. That makes it easy to develop hard-to-reach states. Save these UI states as stories to revisit during development, testing, or QA.
 
 ## Available Scripts
 
 In the project directory, you can run:
+
+### `npm run storybook`
+
+Runs the app in the development mode.\
+Open [http://localhost:6006](http://localhost:6006) to view it in the browser.
+
+Browse example stories by navigating to them in the sidebar. View their code in the `src/stories` directory to learn how they work. We recommend building UIs with a component-driven process starting with atomic components and ending with pages.
+
+The page will reload if you make edits.\
+You will also see any lint errors in the console.
 
 ### `npm start`
 
@@ -42,5 +58,7 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 ## Learn More
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+
+To learn StoryBook , check out the [Storybook Documentation](https://storybook.js.org/docs/react/get-started/introduction).
 
 To learn React, check out the [React documentation](https://reactjs.org/).

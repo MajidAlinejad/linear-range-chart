@@ -6,8 +6,8 @@ interface Props extends RulerSettingType {
 }
 
 const Ruler: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
-  className = "border-dashed border-gray-400 border-t-2",
-  rulerClassName = "text-gray-400 h-8 bg-slate-200",
+  className = "lc-border-dashed lc-border-gray-400 lc-border-t-2",
+  rulerClassName = " lc-text-gray-400 lc-h-8 lc-bg-slate-200",
   thresholdData,
   degree,
   ruler,
@@ -33,71 +33,84 @@ const Ruler: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
   }, [thresholdData, ruler, degree, step]);
 
   return (
-    <div className={` w-full  ${className}`}>
-      {children}
-      {ruler && degree ? (
-        <>
-          {step ? (
-            <div
-              className={`flex relative w-full items-end justify-evenly text-xs overflow-hidden ${rulerClassName}`}
-            >
-              {[0, ...degrees].map((degreeValue, degreeIndex) => (
-                <React.Fragment key={degreeIndex}>
-                  {steps.map((stepValue, stepIndex) => (
-                    <div
-                      key={`${degreeIndex}-${stepIndex}`}
-                      className="text-center flex -mb-1"
-                    >
-                      |
-                    </div>
-                  ))}
-                  {degreeIndex !== degrees.length ? (
-                    <div className="text-center flex font-bold">|</div>
-                  ) : (
-                    ""
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          ) : (
-            ""
-          )}
-          <div className="flex relative w-full h-full items-start justify-evenly text-xs text-gray-400 ">
-            {threshold ? (
-              <div className="absolute left-0 top-0 flex justify-start">
-                <div className="text-center flex font-bold absolute -top-full">
-                  |
-                </div>
-                {thresholdData[0]}
-              </div>
-            ) : (
-              <></>
-            )}
-            {[0, ...degrees].map((value, index) => {
-              return index ? (
-                <div key={index} className="flex w-full justify-center ">
-                  {value + thresholdData[0]}
+    <div className=" lc-w-full">
+      <div>{children}</div>
+      <div style={{ padding: "0 10px" }}>
+        <div className={`  lc-w-full ${className}`}>
+          {ruler && degree ? (
+            <>
+              {step ? (
+                <div>
+                  <div
+                    className={`lc-flex  lc-relative  lc-w-full  lc-items-end   lc-justify-evenly  lc-text-xs  lc-overflow-hidden  ${rulerClassName}`}
+                  >
+                    {[0, ...degrees].map((degreeValue, degreeIndex) => (
+                      <React.Fragment key={degreeIndex}>
+                        {steps.map((stepValue, stepIndex) => (
+                          <div
+                            key={`${degreeIndex}-${stepIndex}`}
+                            className=" lc-text-center  lc-flex  -lc-mb-1"
+                          >
+                            |
+                          </div>
+                        ))}
+                        {degreeIndex !== degrees.length ? (
+                          <div className=" lc-text-center  lc-flex   lc-font-bold ">
+                            |
+                          </div>
+                        ) : (
+                          ""
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
                 </div>
               ) : (
-                <div key={index} className="flex w-1/2 "></div>
-              );
-            })}
-            <div className="flex w-1/2 "></div>
-            {threshold ? (
-              <div className="absolute right-0 top-0 flex justify-end">
-                <div className="text-center flex font-bold absolute -top-full">
-                  |
+                ""
+              )}
+              <div>
+                <div className="lc-flex  lc-relative  lc-w-full lc-h-full  lc-items-start   lc-justify-evenly  lc-text-xs  lc-text-gray-400 ">
+                  {threshold ? (
+                    <div className=" lc-absolute lc-left-0 lc-top-0 lc-flex   lc-justify-start">
+                      <div className=" lc-text-center  lc-flex   lc-font-bold   lc-absolute -lc-top-full">
+                        |
+                      </div>
+                      {thresholdData[0]}
+                    </div>
+                  ) : (
+                    <></>
+                  )}
+                  {[0, ...degrees].map((value, index) => {
+                    return index ? (
+                      <div
+                        key={index}
+                        className="lc-flex  lc-w-full  lc-justify-center "
+                      >
+                        {value + thresholdData[0]}
+                      </div>
+                    ) : (
+                      <div key={index} className="lc-flex lc-w-1/2 "></div>
+                    );
+                  })}
+                  <div className="lc-flex lc-w-1/2 "></div>
+                  {threshold ? (
+                    <div className=" lc-absolute lc-right-0 lc-top-0 lc-flex   lc-justify-end">
+                      <div className=" lc-text-center  lc-flex   lc-font-bold   lc-absolute -lc-top-full">
+                        |
+                      </div>
+                      {thresholdData[1]}
+                    </div>
+                  ) : (
+                    <></>
+                  )}
                 </div>
-                {thresholdData[1]}
               </div>
-            ) : (
-              <></>
-            )}
-          </div>
-        </>
-      ) : (
-        <></>
-      )}
+            </>
+          ) : (
+            <></>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

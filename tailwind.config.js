@@ -1,4 +1,5 @@
 module.exports = {
+  prefix: "lc-",
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   darkMode: "class",
   theme: {

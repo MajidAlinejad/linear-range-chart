@@ -10,7 +10,7 @@ type Props = {
 const ThresholdEnd: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
   data,
   icon,
-  className = "text-sm",
+  className = " lc-text-sm ",
 }) => {
   const textRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(100);
@@ -23,7 +23,7 @@ const ThresholdEnd: React.FC<Props & React.HTMLAttributes<HTMLDivElement>> = ({
     <div
       style={{ left: `calc(100% - ${width}px)` }}
       // style={{ left: `100%` }}
-      className="flex flex-col items-end absolute left-auto"
+      className="lc-flex  lc-flex-col   lc-items-end   lc-absolute lc-left-auto"
     >
       <div ref={textRef} className={className}>
         {seprate(data)}

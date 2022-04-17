@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom";
 import App from "./App";
-import { exampleOptions } from "./Constant/exampleProps";
+import { exampleOptions } from "./Constant/LinearChartExampleProps";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
 
