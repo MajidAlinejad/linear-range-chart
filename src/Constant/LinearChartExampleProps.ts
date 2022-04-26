@@ -40,6 +40,9 @@ export const exampleOptions: ILinearRangeChartApi = {
 export const exampleTraderOptions: ILinearRangeChartApi = {
   footer: false,
   ruler: true,
+  gradient: false,
+
+  badge: true,
   rtl: true,
   thresholdData: [1000, 5000],
   originData: 3000,
@@ -85,6 +88,7 @@ export const exampleMobileOptions: ILinearRangeChartApi = {
   footer: true,
   ruler: false,
   rtl: true,
+  gradient: false,
   thresholdData: [0, 4000],
   originData: 2000,
   boundaryData: [1210, 3340],

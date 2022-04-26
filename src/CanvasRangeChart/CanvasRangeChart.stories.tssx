@@ -1,0 +1,16 @@
+// // Button.stories.js|jsx
+
+// import { ComponentMeta, ComponentStory } from "@storybook/react";
+// import React from "react";
+// import CanvasRangeChart from ".";
+
+// export default {
+//   title: "CanvasRangeChart",
+//   component: CanvasRangeChart,
+// } as ComponentMeta<typeof CanvasRangeChart>;
+
+// const Template: ComponentStory<typeof CanvasRangeChart> = (
+//   args: ICanvasRangeChartType
+// ) => <CanvasRangeChart {...args} />;
+
+// export const Default = Template.bind({});

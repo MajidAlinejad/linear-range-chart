@@ -39,10 +39,12 @@ const Boundary: React.FC<Props & HTMLAttributes<HTMLDivElement>> = ({
     const PositivePosition =
       positionPercentage([originData, thresholdData[1]], boundaryData[1]) / 100;
 
-    setPosition([
-      NegativePosition > 1 ? 1 : NegativePosition <= 0 ? 0 : NegativePosition,
-      PositivePosition > 1 ? 1 : PositivePosition <= 0 ? 0 : PositivePosition,
-    ]);
+    console.log([NegativePosition, PositivePosition]);
+    setPosition([NegativePosition, PositivePosition]);
+    // setPosition([
+    //   NegativePosition > 1 ? 1 : NegativePosition <= 0 ? 0 : NegativePosition,
+    //   PositivePosition > 1 ? 1 : PositivePosition <= 0 ? 0 : PositivePosition,
+    // ]);
   }, [origin, boundaryData]);
 
   return (

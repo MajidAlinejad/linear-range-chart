@@ -59,6 +59,8 @@ interface ILinearRangeChartApi {
   ruler?: boolean;
   positiveColor?: string;
   negativeColor?: string;
+  badge?: boolean;
+  gradient?: boolean;
 
   /**
    * DATA

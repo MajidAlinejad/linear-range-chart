@@ -10,6 +10,7 @@ interface Props {
   boundaryIcons?: StartEndIcon;
   exchangeIcons?: StartEndIcon;
   rtl?: boolean;
+  origin: number;
 }
 
 const Footer: React.FC<
@@ -22,6 +23,7 @@ const Footer: React.FC<
   exchangeIcons = { start: <DotIcon />, end: <ExcludeDotIcon /> },
   boundaryIcons,
   rtl,
+  origin,
   positiveColor,
   negativeColor,
   exchangeEndLabel = "default_exchangeEndLabel",
@@ -39,23 +41,57 @@ const Footer: React.FC<
       <div className="lc-flex  lc-flex-col ">
         <div className="lc-flex  lc-items-center  lc-gap-2 lc-justify-between ">
           {boundaryIcons ? (
-            <span style={{ color: negativeColor }}>{boundaryIcons.start}</span>
+            <span
+              style={{
+                color:
+                  boundaryData[0] >= origin ? positiveColor : negativeColor,
+              }}
+            >
+              {boundaryIcons.start}
+            </span>
           ) : (
             <></>
           )}
-          <span style={{ color: negativeColor }}>{boundaryStartLabel}</span>
-          <span style={{ color: negativeColor }}>
+          <span
+            style={{
+              color: boundaryData[0] >= origin ? positiveColor : negativeColor,
+            }}
+          >
+            {boundaryStartLabel}
+          </span>
+          <span
+            style={{
+              color: boundaryData[0] >= origin ? positiveColor : negativeColor,
+            }}
+          >
             ({seprate(boundaryData[0])})
           </span>
         </div>
         <div className="lc-flex  lc-items-center  lc-gap-2 lc-justify-between ">
           {boundaryIcons ? (
-            <span style={{ color: positiveColor }}>{boundaryIcons.end}</span>
+            <span
+              style={{
+                color:
+                  boundaryData[1] >= origin ? positiveColor : negativeColor,
+              }}
+            >
+              {boundaryIcons.end}
+            </span>
           ) : (
             <></>
           )}
-          <span style={{ color: positiveColor }}>{boundaryEndLabel}</span>
-          <span style={{ color: positiveColor }}>
+          <span
+            style={{
+              color: boundaryData[1] >= origin ? positiveColor : negativeColor,
+            }}
+          >
+            {boundaryEndLabel}
+          </span>
+          <span
+            style={{
+              color: boundaryData[1] >= origin ? positiveColor : negativeColor,
+            }}
+          >
             ({seprate(boundaryData[1])})
           </span>
         </div>

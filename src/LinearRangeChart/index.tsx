@@ -1,13 +1,16 @@
 import React from "react";
 import "./build.css";
-import Boundary from "./components/Boundary";
 import Disabled from "./components/Disabled";
 import Exchange from "./components/Exchange";
 import Footer from "./components/Footer";
+import FreeBoundary from "./components/FreeBoundary";
+import Badge from "./components/FreeBoundary/badge";
+import BoundaryIcons from "./components/FreeBoundary/boundaryIcons";
 import Origin from "./components/Origin";
 import Ruler from "./components/Ruler";
 import ThresholdEnd from "./components/ThresholdEnd";
 import ThresholdStart from "./components/ThresholdStart";
+// import "./styles.css";
 const LinearRangeChart = (props: ILinearRangeChartApi) => {
   const {
     thresholdData,
@@ -26,9 +29,11 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
     exchangeIcons,
     originIcons,
     thresholdIcons,
+    gradient,
     boundaryIcons,
     footerSetting,
     rtl,
+    badge,
   } = props;
   return (
     <div
@@ -38,6 +43,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
     >
       {thresholdData &&
       thresholdData[0] < thresholdData[1] &&
+      boundaryData[1] >= boundaryData[0] &&
       originData >= thresholdData[0] &&
       originData <= thresholdData[1] ? (
         <>
@@ -76,10 +82,29 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
                 thresholdData={thresholdData}
                 exchangeIcons={exchangeIcons}
               />
-              <Boundary
+              <FreeBoundary
+                gradient={gradient}
                 boundaryData={boundaryData}
                 originData={originData}
                 boundarySetting={boundarySetting}
+                thresholdData={thresholdData}
+                negativeColor={negativeColor}
+                positiveColor={positiveColor}
+              />
+              {badge ? (
+                <Badge
+                  boundaryData={boundaryData}
+                  originData={originData}
+                  thresholdData={thresholdData}
+                  negativeColor={negativeColor}
+                  positiveColor={positiveColor}
+                />
+              ) : (
+                <></>
+              )}
+              <BoundaryIcons
+                boundaryData={boundaryData}
+                originData={originData}
                 thresholdData={thresholdData}
                 boundaryIcons={boundaryIcons}
                 negativeColor={negativeColor}
@@ -94,6 +119,7 @@ const LinearRangeChart = (props: ILinearRangeChartApi) => {
               exchangeData={exchangeData}
               boundaryData={boundaryData}
               rtl={rtl}
+              origin={originData}
               positiveColor={positiveColor}
               negativeColor={negativeColor}
               {...exchangeSetting}
